@@ -65,6 +65,8 @@ OBJECTS = $(SOURCES:%.cpp=%.o)
 # objets qui l'incluent (sinon, par exemple, un membre ajouté à Lhyphen.hpp laisse Event.o lire les membres
 # de Lhyphen à leurs anciennes positions).
 DEPFLAGS = -MMD -MP
+# Sans cette ligne, la première cible lue dans les fichiers .d (Neighbor.o) serait la cible par défaut de make
+.DEFAULT_GOAL := all
 -include $(OBJECTS:.o=.d)
 
 .PHONY: all clean clone_toofus lhedit doc
